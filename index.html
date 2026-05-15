@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Ana Oliveira — Currículo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+/* === VARIÁVEIS GLOBAIS === */
+:root {
+  --color-bg:#F5F4F0; --color-surface:#FFFFFF; --color-text:#1A1A1A;
+  --color-muted:#6B6B6B; --color-border:#D8D5CE;
+  --color-accent:#C0392B; --color-accent-dk:#96241A;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'IBM Plex Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --font-mono:'IBM Plex Mono','Courier New',monospace;
+  --space-xs:.25rem; --space-sm:.5rem; --space-md:1rem;
+  --space-lg:1.75rem; --space-xl:2.75rem;
+  --text-xs:.7rem; --text-sm:.82rem; --text-base:.92rem;
+  --text-lg:1.1rem; --text-xl:1.4rem; --text-2xl:2.2rem; --text-3xl:3.4rem;
+  --radius:2px; --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:var(--font-body);font-size:var(--font-base);line-height:1.65;
+  color:var(--color-text);background:var(--color-bg);-webkit-font-smoothing:antialiased;}
+
+/* === FADE-IN === */
+.resume-wrapper{opacity:0;transform:translateY(12px);
+  transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);}
+.resume-wrapper.visible{opacity:1;transform:translateY(0);}
+
+/* === LAYOUT === */
+.resume-wrapper{max-width:900px;margin:var(--space-xl) auto;padding:0 var(--space-md);}
+.resume-card{background:var(--color-surface);box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden;}
+
+/* === HEADER === */
+.resume-header{display:grid;grid-template-columns:1fr auto;align-items:start;
+  gap:var(--space-lg);padding:var(--space-xl) var(--space-xl) var(--space-lg);
+  border-bottom:3px solid var(--color-accent);position:relative;}
+.resume-header::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--color-accent);}
+.header-info h1{font-family:var(--font-display);font-size:var(--text-3xl);font-weight:700;
+  letter-spacing:-.02em;line-height:1.1;color:var(--color-text);}
+.header-info .job-title{font-size:var(--text-lg);font-weight:300;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--color-accent);margin-top:var(--space-xs);}
+.contact-list{list-style:none;margin-top:var(--space-md);display:flex;flex-wrap:wrap;
+  gap:var(--space-sm) var(--space-md);}
+.contact-list li{display:flex;align-items:center;gap:var(--space-xs);
+  font-size:var(--text-sm);color:var(--color-muted);}
+.contact-list li a{color:inherit;text-decoration:none;transition:color .2s;}
+.contact-list li a:hover{color:var(--color-accent);}
+.contact-list .icon{width:14px;height:14px;stroke:var(--color-accent);flex-shrink:0;}
+.profile-photo-wrap{width:110px;height:110px;border-radius:50%;overflow:hidden;
+  border:3px solid var(--color-border);flex-shrink:0;background:var(--color-bg);
+  display:flex;align-items:center;justify-content:center;}
+.profile-photo-wrap img{width:100%;height:100%;object-fit:cover;}
+.photo-placeholder{font-size:2.8rem;color:var(--color-border);user-select:none;}
+
+/* === BODY === */
+.resume-body{display:grid;grid-template-columns:1fr 280px;gap:0;}
+.col-main{padding:var(--space-xl);border-right:1px solid var(--color-border);}
+.col-side{padding:var(--space-xl) var(--space-lg);background:#FAFAF8;}
+
+/* === SEÇÕES === */
+.section{margin-bottom:var(--space-xl);}
+.section:last-child{margin-bottom:0;}
+.section-title{font-family:var(--font-body);font-size:var(--text-xs);font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent);
+  margin-bottom:var(--space-lg);padding-bottom:var(--space-sm);
+  border-bottom:1px solid var(--color-border);display:flex;align-items:center;gap:var(--space-sm);}
+
+/* === PERFIL === */
+.profile-text{font-size:var(--text-base);color:var(--color-muted);line-height:1.75;max-width:55ch;}
+
+/* === EXPERIÊNCIA === */
+.experience-list{list-style:none;}
+.experience-item{display:grid;grid-template-columns:110px 1fr;gap:0 var(--space-lg);
+  margin-bottom:var(--space-xl);position:relative;}
+.experience-item::after{content:'';position:absolute;left:109px;top:8px;bottom:calc(-1 * var(--space-xl));
+  width:1px;background:var(--color-border);}
+.experience-item:last-child::after{display:none;}
+.exp-date{font-size:var(--text-xs);font-family:var(--font-mono);color:var(--color-muted);
+  padding-top:3px;text-align:right;line-height:1.5;}
+.exp-role{font-weight:600;font-size:var(--text-base);color:var(--color-text);}
+.exp-company{font-size:var(--text-sm);color:var(--color-accent);margin-bottom:var(--space-sm);}
+.exp-desc{font-size:var(--text-sm);color:var(--color-muted);line-height:1.7;}
+.exp-tags{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-sm);}
+.tag{font-size:var(--text-xs);font-family:var(--font-mono);padding:2px 8px;
+  border:1px solid var(--color-border);border-radius:2px;color:var(--color-muted);background:var(--color-bg);}
+
+/* === SKILLS === */
+.skills-group{margin-bottom:var(--space-lg);}
+.skills-group-label{font-size:var(--text-xs);font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--color-text);margin-bottom:var(--space-sm);}
+.skill-bar-list{list-style:none;}
+.skill-bar-item{margin-bottom:var(--space-sm);}
+.skill-bar-header{display:flex;justify-content:space-between;font-size:var(--text-xs);
+  color:var(--color-muted);margin-bottom:4px;}
+.skill-bar-track{height:3px;background:var(--color-border);border-radius:2px;overflow:hidden;}
+.skill-bar-fill{height:100%;background:var(--color-accent);border-radius:2px;
+  transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.4,0,.2,1);}
+.skill-bar-fill.animated{transform:scaleX(1);}
+.soft-grid{display:flex;flex-wrap:wrap;gap:var(--space-xs);}
+.soft-badge{font-size:var(--text-xs);padding:4px 10px;background:var(--color-bg);
+  border:1px solid var(--color-border);border-radius:20px;color:var(--color-text);}
+.software-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xs) var(--space-sm);}
+.software-item{font-size:var(--text-xs);color:var(--color-muted);display:flex;align-items:center;gap:5px;}
+.software-dot{width:5px;height:5px;border-radius:50%;background:var(--color-accent);flex-shrink:0;}
+
+/* === EDUCAÇÃO === */
+.education-item{margin-bottom:var(--space-md);}
+.edu-degree{font-weight:600;font-size:var(--text-sm);color:var(--color-text);}
+.edu-institution{font-size:var(--text-xs);color:var(--color-accent);}
+.edu-year{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-muted);}
+
+/* === IDIOMAS === */
+.language-list{list-style:none;}
+.language-item{display:flex;justify-content:space-between;align-items:center;
+  padding:var(--space-xs) 0;border-bottom:1px solid var(--color-border);font-size:var(--text-sm);}
+.language-item:last-child{border-bottom:none;}
+.lang-level{font-size:var(--text-xs);font-family:var(--font-mono);color:var(--color-accent);}
+
+/* === BOTÃO IMPRIMIR === */
+.print-btn-wrap{display:flex;justify-content:flex-end;max-width:900px;
+  margin:0 auto var(--space-md);padding:0 var(--space-md);}
+.btn-print{display:inline-flex;align-items:center;gap:var(--space-sm);font-family:var(--font-body);
+  font-size:var(--text-sm);font-weight:500;letter-spacing:.06em;color:var(--color-surface);
+  background:var(--color-accent);border:none;padding:10px 20px;border-radius:var(--radius);
+  cursor:pointer;transition:background .2s,transform .15s;}
+.btn-print:hover{background:var(--color-accent-dk);transform:translateY(-1px);}
+.btn-print svg{width:15px;height:15px;stroke:currentColor;}
+
+/* === RESPONSIVO === */
+@media(max-width:768px){
+  .resume-header{grid-template-columns:1fr;padding:var(--space-lg);}
+  .profile-photo-wrap{width:80px;height:80px;position:absolute;top:var(--space-lg);right:var(--space-lg);}
+  .header-info h1{font-size:var(--text-2xl);}
+  .resume-body{grid-template-columns:1fr;}
+  .col-main{border-right:none;border-bottom:1px solid var(--color-border);padding:var(--space-lg);}
+  .col-side{padding:var(--space-lg);}
+  .experience-item{grid-template-columns:1fr;gap:var(--space-xs);}
+  .exp-date{text-align:left;}
+  .experience-item::after{display:none;}
+}
+@media(max-width:480px){
+  :root{--text-3xl:2.2rem;--text-2xl:1.6rem;}
+  .resume-wrapper{margin:var(--space-md) auto;}
+  .resume-header,.col-main,.col-side{padding:var(--space-md);}
+  .software-grid{grid-template-columns:1fr;}
+}
+
+/* === PRINT === */
+@media print{
+  @page{size:A4 portrait;margin:12mm 14mm;}
+  .print-btn-wrap{display:none!important;}
+  body{background:#fff!important;font-size:10pt;color:#111!important;}
+  .resume-wrapper{max-width:100%;margin:0;padding:0;opacity:1!important;transform:none!important;}
+  .resume-card{box-shadow:none!important;border-radius:0!important;}
+  .resume-header{padding:12mm 12mm 8mm!important;border-top:none!important;border-bottom:2pt solid #C0392B!important;}
+  .resume-header::before{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .header-info h1{font-size:22pt!important;}
+  .resume-body{grid-template-columns:1fr 190pt!important;}
+  .col-main{padding:10mm 10mm 10mm 12mm!important;}
+  .col-side{padding:10mm 12mm 10mm 8mm!important;background:#FAFAF8!important;}
+  .section,.experience-item{page-break-inside:avoid;}
+  .skill-bar-fill,.software-dot,.section-title,.exp-company,.lang-level,.edu-institution{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .skill-bar-fill{transform:scaleX(1)!important;background:#C0392B!important;}
+  .contact-list a::after{content:' (' attr(href) ')';font-size:7pt;color:#888;}
+  .contact-list .no-print-url::after{content:''!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- BOTÃO IMPRIMIR -->
+<div class="print-btn-wrap">
+  <button id="btnPrint" class="btn-print" aria-label="Imprimir ou salvar como PDF">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="6 9 6 2 18 2 18 9"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8"/>
+    </svg>
+    Imprimir / Salvar PDF
+  </button>
+</div>
+
+<div class="resume-wrapper" role="main">
+  <div class="resume-card">
+
+    <!-- HEADER -->
+    <header class="resume-header">
+      <div class="header-info">
+        <h1>Ana Oliveira</h1>
+        <p class="job-title">UX Designer &amp; Pesquisadora de Produto</p>
+        <ul class="contact-list">
+          <li>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href="mailto:ana@email.com" class="no-print-url">ana@email.com</a>
+          </li>
+          <li>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+5511999999999" class="no-print-url">+55 11 9 9999-9999</a>
+          </li>
+          <li>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>São Paulo, SP — Brasil</span>
+          </li>
+          <li>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <a href="https://linkedin.com/in/ana-oliveira" target="_blank" rel="noopener">linkedin.com/in/ana-oliveira</a>
+          </li>
+          <li>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <a href="https://anadesign.com" target="_blank" rel="noopener">anadesign.com</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="profile-photo-wrap" id="photoWrap" title="Clique para adicionar sua foto" style="cursor:pointer;">
+        <img id="profilePhoto" src="" alt="Foto de Ana Oliveira" style="display:none;"/>
+        <span class="photo-placeholder" id="photoPlaceholder" aria-hidden="true">👤</span>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" aria-label="Selecionar foto de perfil" style="display:none;"/>
+    </header>
+
+    <!-- CORPO -->
+    <div class="resume-body">
+
+      <!-- COLUNA PRINCIPAL -->
+      <main class="col-main">
+
+        <!-- PERFIL -->
+        <section class="section">
+          <h2 class="section-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Perfil
+          </h2>
+          <p class="profile-text">Designer de experiência com 7 anos de atuação em produtos digitais de grande escala. Especialista em pesquisa com usuários, prototipagem de alta fidelidade e sistemas de design. Combino rigor analítico com sensibilidade estética para criar interfaces que convertem e encantam — sem sacrificar acessibilidade ou performance.</p>
+        </section>
+
+        <!-- EXPERIÊNCIA -->
+        <section class="section">
+          <h2 class="section-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Experiência
+          </h2>
+          <ul class="experience-list">
+            <li class="experience-item">
+              <div class="exp-date">2022<br/>Presente</div>
+              <article class="exp-content">
+                <p class="exp-role">Senior UX Designer</p>
+                <p class="exp-company">Nubank — Fintech</p>
+                <p class="exp-desc">Liderou o redesign do fluxo de onboarding, reduzindo o abandono em 34%. Conduziu mais de 60 sessões de pesquisa qualitativa e estruturou o Design System compartilhado entre 8 squads.</p>
+                <div class="exp-tags"><span class="tag">Figma</span><span class="tag">Design System</span><span class="tag">Pesquisa</span></div>
+              </article>
+            </li>
+            <li class="experience-item">
+              <div class="exp-date">2019<br/>2022</div>
+              <article class="exp-content">
+                <p class="exp-role">UX / UI Designer</p>
+                <p class="exp-company">CI&T — Consultoria Digital</p>
+                <p class="exp-desc">Responsável pelo design end-to-end de aplicativos para clientes como Embraer e Johnson & Johnson. Integrou times ágeis como única designer, do discovery ao handoff.</p>
+                <div class="exp-tags"><span class="tag">Produto</span><span class="tag">Agile</span><span class="tag">Mobile</span></div>
+              </article>
+            </li>
+            <li class="experience-item">
+              <div class="exp-date">2017<br/>2019</div>
+              <article class="exp-content">
+                <p class="exp-role">Designer de Produto Jr.</p>
+                <p class="exp-company">Stefanini — Tech</p>
+                <p class="exp-desc">Criação de wireframes e protótipos para plataformas SaaS B2B. Desenvolveu biblioteca de componentes reutilizáveis no Sketch.</p>
+                <div class="exp-tags"><span class="tag">Sketch</span><span class="tag">B2B SaaS</span></div>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+      </main>
+
+      <!-- COLUNA LATERAL -->
+      <aside class="col-side">
+
+        <!-- SKILLS -->
+        <section class="section">
+          <h2 class="section-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Skills
+          </h2>
+          <div class="skills-group">
+            <p class="skills-group-label">Hard Skills</p>
+            <ul class="skill-bar-list">
+              <li class="skill-bar-item">
+                <div class="skill-bar-header"><span>UX Research</span><span>95%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-level="0.95" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div></div>
+              </li>
+              <li class="skill-bar-item">
+                <div class="skill-bar-header"><span>UI Design</span><span>90%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-level="0.90" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
+              </li>
+              <li class="skill-bar-item">
+                <div class="skill-bar-header"><span>Prototipagem</span><span>88%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-level="0.88" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div></div>
+              </li>
+              <li class="skill-bar-item">
+                <div class="skill-bar-header"><span>Design System</span><span>82%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-level="0.82" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div></div>
+              </li>
+              <li class="skill-bar-item">
+                <div class="skill-bar-header"><span>HTML / CSS</span><span>70%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-level="0.70" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div></div>
+              </li>
+            </ul>
+          </div>
+          <div class="skills-group">
+            <p class="skills-group-label">Soft Skills</p>
+            <div class="soft-grid">
+              <span class="soft-badge">Liderança</span><span class="soft-badge">Facilitação</span>
+              <span class="soft-badge">Comunicação</span><span class="soft-badge">Empatia</span>
+              <span class="soft-badge">Pensamento crítico</span><span class="soft-badge">Adaptabilidade</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <p class="skills-group-label">Softwares</p>
+            <div class="software-grid">
+              <span class="software-item"><span class="software-dot"></span>Figma</span>
+              <span class="software-item"><span class="software-dot"></span>Maze</span>
+              <span class="software-item"><span class="software-dot"></span>Notion</span>
+              <span class="software-item"><span class="software-dot"></span>Miro</span>
+              <span class="software-item"><span class="software-dot"></span>Jira</span>
+              <span class="software-item"><span class="software-dot"></span>Hotjar</span>
+              <span class="software-item"><span class="software-dot"></span>Zeroheight</span>
+              <span class="software-item"><span class="software-dot"></span>Spline</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDUCAÇÃO -->
+        <section class="section">
+          <h2 class="section-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/></svg>
+            Educação
+          </h2>
+          <div class="education-item">
+            <p class="edu-degree">Pós-graduação em UX Design</p>
+            <p class="edu-institution">IED São Paulo</p>
+            <p class="edu-year">2020 – 2021</p>
+          </div>
+          <div class="education-item">
+            <p class="edu-degree">Bacharelado em Design Gráfico</p>
+            <p class="edu-institution">Belas Artes – FBASP</p>
+            <p class="edu-year">2014 – 2018</p>
+          </div>
+          <div class="education-item">
+            <p class="edu-degree">Certificação Google UX Design</p>
+            <p class="edu-institution">Coursera</p>
+            <p class="edu-year">2021</p>
+          </div>
+        </section>
+
+        <!-- IDIOMAS -->
+        <section class="section">
+          <h2 class="section-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Idiomas
+          </h2>
+          <ul class="language-list">
+            <li class="language-item"><span>Português</span><span class="lang-level">Nativo</span></li>
+            <li class="language-item"><span>Inglês</span><span class="lang-level">Avançado — C1</span></li>
+            <li class="language-item"><span>Espanhol</span><span class="lang-level">Intermediário — B1</span></li>
+          </ul>
+        </section>
+
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Fade-in
+  requestAnimationFrame(() => {
+    setTimeout(() => document.querySelector('.resume-wrapper').classList.add('visible'), 80);
+  });
+
+  // Animação das barras por Intersection Observer
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  bars.forEach(bar => {
+    const level = parseFloat(bar.dataset.level || 1);
+    bar.style.width = (level * 100) + '%';
+  });
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          const idx = [...bars].indexOf(e.target);
+          setTimeout(() => e.target.classList.add('animated'), idx * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    bars.forEach(b => obs.observe(b));
+  } else {
+    bars.forEach(b => b.classList.add('animated'));
+  }
+
+  // Botão imprimir
+  document.getElementById('btnPrint')?.addEventListener('click', () => {
+    bars.forEach(b => b.classList.add('animated'));
+    setTimeout(() => window.print(), 300);
+  });
+
+  // Upload de foto
+  const photoInput = document.getElementById('photoInput');
+  const photoImg   = document.getElementById('profilePhoto');
+  const placeholder = document.getElementById('photoPlaceholder');
+  const photoWrap  = document.getElementById('photoWrap');
+
+  photoWrap?.addEventListener('click', () => photoInput.click());
+  photoInput?.addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      photoImg.src = ev.target.result;
+      photoImg.style.display = 'block';
+      placeholder.style.display = 'none';
+    };
+    r.readAsDataURL(file);
+  });
+});
+</script>
+</body>
+</html>
